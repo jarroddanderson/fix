@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>byjarrod studio session</title>
-<meta name="description" content="A byjarrod studio shoot with two models, built for fashion and beauty brands that are ready to look the part." />
+<meta name="description" content="Models, studio, and professional images, all packaged into one." />
 <meta name="robots" content="noindex" />
 <meta property="og:title" content="byjarrod studio session" />
-<meta property="og:description" content="A byjarrod studio shoot with two models, built for fashion and beauty brands that are ready to look the part." />
+<meta property="og:description" content="Models, studio, and professional images, all packaged into one." />
 <meta property="og:image" content="/images/img007_e8c666364c.jpg" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
 <style>
@@ -33,11 +33,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 .slides img:first-child{opacity:1}
 .slides.ready img:first-child{opacity:0}
 .slides.ready img:first-child.on{opacity:1}
-.s1{--pos-d:60% 10%;--pos-m:62% 8%}
-.s2{--m0:58%;--m1:76%;--pos-d:50% 36%;--pos-m:30% 38%}
-.s3{--pos-d:50% 22%;--pos-m:42% 20%}
-.s4{--pos-d:50% 14%;--pos-m:18% 12%}
-@media(min-width:761px) and (min-aspect-ratio:5/4){.slides img{object-fit:contain;object-position:right center;-webkit-mask-image:linear-gradient(to right,transparent var(--m0,51%),#000 var(--m1,70%));mask-image:linear-gradient(to right,transparent var(--m0,51%),#000 var(--m1,70%))}}
+.s1{--pos-d:60% 12%;--pos-m:62% 8%}
+.s2{--pos-d:50% 36%;--pos-m:30% 38%}
+.s3{--pos-d:50% 6%;--pos-m:50% 8%}
+.s4{--pos-d:50% 70%;--pos-m:62% 50%}
 @media(prefers-reduced-motion:reduce){.slides img{transition:none}.slides img:not(:first-child){display:none}}
 .hero::after{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,8,.82) 0%,rgba(10,8,8,.5) 34%,rgba(10,8,8,.08) 62%,rgba(10,8,8,.25) 100%),linear-gradient(to right,rgba(10,8,8,.45),rgba(10,8,8,0) 60%)}
 .mark{position:absolute;z-index:2;top:28px;left:60px;font-family:var(--serif);font-size:24px;font-weight:300;color:var(--white)}
@@ -48,9 +47,17 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 .hero .btn{margin-top:0}
 .hero p{font-size:17px;max-width:520px;color:rgba(255,255,255,.88);margin-bottom:34px;font-weight:300}
 
-/* proof */
-.proof{background:var(--fg);color:var(--white);padding:44px 0;text-align:center}
-.proof p{font-family:var(--serif);font-size:clamp(21px,2.4vw,30px);font-weight:300;line-height:1.35;max-width:900px;margin:0 auto;padding:0 24px}
+/* trusted by */
+.clients-bar{background:var(--white);padding:28px 60px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:40px}
+.clients-lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.logo-show{position:relative;flex:1;height:36px;min-width:0}
+.logo-show .lg{position:absolute;left:0;top:0;height:100%;width:180px;max-width:100%;display:flex;align-items:center;opacity:0;transition:opacity 1.2s ease-in-out}
+.logo-show .lg.on{opacity:1}
+.logo-show .lg img{display:block;height:30px;width:auto;max-width:170px;object-fit:contain;opacity:.85}
+.logo-show .lg span{font-family:var(--serif);font-size:28px;line-height:30px;font-weight:300;color:var(--fg);letter-spacing:.04em;opacity:.85;white-space:nowrap}
+.logo-show.static{display:flex;flex-wrap:wrap;gap:16px 36px;height:auto;align-items:center}
+.logo-show.static .lg{position:static;opacity:1;width:auto;height:30px;transition:none}
+@media(prefers-reduced-motion:reduce){.logo-show{display:flex;flex-wrap:wrap;gap:16px 36px;height:auto;align-items:center}.logo-show .lg{position:static;opacity:1;width:auto;height:30px;transition:none}}
 
 /* package */
 .pkg{padding:110px 0 60px}
@@ -83,7 +90,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 /* steps */
 .steps{padding:90px 0 110px}
 .steps h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:56px}
-.step-row{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.step-row{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
 .step{border-top:1px solid var(--fg);padding-top:24px}
 .num{font-family:var(--serif);font-size:clamp(72px,8vw,110px);font-weight:300;line-height:.9;color:var(--accent)}
 .step p{font-family:var(--serif);font-size:clamp(21px,1.9vw,26px);line-height:1.15;margin-top:18px;font-weight:400}
@@ -98,6 +105,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 
 @media(max-width:900px){
  .pkg-top{grid-template-columns:1fr;gap:44px}
+}
+@media(max-width:900px){
  .step-row{grid-template-columns:1fr 1fr;gap:36px}
 }
 @media(max-width:600px){
@@ -110,7 +119,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
  .hero-inner{padding-bottom:44px}
  .slides img{object-position:var(--pos-m,50% 15%)}
  .hero p{font-size:16px;margin-bottom:26px}
- .proof{padding:36px 0}
+ .clients-bar{padding:20px 24px;gap:20px}
+ .logo-show .lg{width:150px}
  .pkg{padding:72px 0 40px}
  .strip{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:48px}
  .strip img{height:230px}
@@ -127,8 +137,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
   <div class="slides" id="slides">
     <img class="s1 on" src="/images/img007_e8c666364c.jpg" alt="Model with a short dark bob in a fur trimmed corset top, photographed against a seamless grey studio backdrop" fetchpriority="high" />
     <img class="s2" src="/images/img037_0e7fa5264d.jpg" alt="Model in a ruched burgundy dress with tulle, seated on a seamless studio floor" loading="lazy" />
-    <img class="s3" src="/images/img046_a02c9f5de3.jpg" alt="Beauty portrait of a model with warm toned makeup against a grey studio backdrop" loading="lazy" />
-    <img class="s4" src="/images/img008_72c05eb91f.jpg" alt="Model with long dark hair resting a hand on her cheek against a warm brown studio backdrop" loading="lazy" />
+    <img class="s3" src="/images/img035_22efeb384c.jpg" alt="Model in a black strapless dress posed against a dark studio backdrop" loading="lazy" />
+    <img class="s4" src="/images/img043_4773cf6a41.jpg" alt="Model in a green knit sweater seated against a deep red studio backdrop" loading="lazy" />
   </div>
   <div class="mark">by<em>jarrod</em></div>
   <div class="hero-inner">
@@ -138,8 +148,20 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
   </div>
 </section>
 
-<section class="proof">
-  <p>Shot by the photographer behind PUMA's global campaign, LeBron James portraits for SpringHill, and Timberland x Foot Locker NYC.</p>
+<section class="clients-bar" aria-label="Trusted by">
+  <p class="clients-lbl">Trusted by</p>
+  <div class="logo-show" id="logos">
+    <div class="lg"><img src="/images/logos/timberland.png" alt="Timberland" loading="lazy" /></div>
+    <div class="lg"><span>SpringHill</span></div>
+    <div class="lg"><span>Essence</span></div>
+    <div class="lg"><img src="/images/logos/nike.png" alt="Nike" loading="lazy" /></div>
+    <div class="lg"><img src="/images/logos/puma.png" alt="PUMA" loading="lazy" /></div>
+    <div class="lg"><img src="/images/logos/spotify.png" alt="Spotify" loading="lazy" /></div>
+    <div class="lg"><img src="/images/logos/clinique.png" alt="Clinique" loading="lazy" /></div>
+    <div class="lg"><span>Fenty</span></div>
+    <div class="lg"><img src="/images/logos/footlocker.png" alt="Foot Locker" loading="lazy" /></div>
+    <div class="lg"><img src="/images/logos/kennethcole.png" alt="Kenneth Cole" loading="lazy" /></div>
+  </div>
 </section>
 
 <section class="pkg">
@@ -236,6 +258,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
   box.classList.add('ready');
   if(m){go(Math.min(3,+m[1]));return}
   setInterval(function(){go((cur+1)%fr.length)},5000);
+})();
+(function(){
+  var box=document.getElementById('logos');if(!box)return;
+  var it=box.querySelectorAll('.lg');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||it.length<2){box.classList.add('static');return}
+  var c=0;it[0].classList.add('on');
+  setInterval(function(){it[c].classList.remove('on');c=(c+1)%it.length;it[c].classList.add('on')},4500);
 })();
 </script>
 </body>
