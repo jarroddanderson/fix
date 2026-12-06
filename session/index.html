@@ -43,7 +43,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 .mark em{font-style:italic;color:var(--accent)}
 .hero-inner{position:relative;z-index:2;width:100%;max-width:1160px;margin:0 auto;padding:0 60px 80px}
 .hero h1{font-size:clamp(40px,4.6vw,66px);max-width:700px;margin-bottom:12px;font-weight:400}
-.hero .byline{font-size:14px;font-weight:300;color:rgba(255,255,255,.8);margin:0 0 16px;max-width:560px}
+.hero-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:0 0 16px;max-width:700px}
+.hero .byline{font-size:14px;font-weight:300;color:rgba(255,255,255,.8);margin:0}
+.hero .trust{margin:0}
+.hero .trust span{display:inline-block;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.5);padding:4px 9px;white-space:nowrap}
 .hero .btn{margin-top:0}
 .hero .sub{font-size:17px;max-width:520px;color:rgba(255,255,255,.88);margin-bottom:34px;font-weight:300}
 
@@ -148,6 +151,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
  .hero-inner{padding-bottom:44px}
  .slides img{object-position:var(--pos-m,50% 15%)}
  .hero .sub{font-size:16px;margin-bottom:26px}
+ .hero-meta{margin-bottom:12px;gap:8px 12px}
  .clients-bar{padding:20px 24px;gap:20px}
  .pkg{padding:72px 0 56px}
  .proof-work{padding:36px 24px 0}
@@ -175,7 +179,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
   <div class="mark">by<em>jarrod</em></div>
   <div class="hero-inner">
     <h1>Campaign images that look like the big brands.</h1>
-    <p class="byline">A packaged studio session by Jarrod Anderson.</p>
+    <div class="hero-meta">
+      <p class="byline">A packaged studio session by Jarrod Anderson.</p>
+      <p class="trust"><span>Real photos, no AI.</span></p>
+    </div>
     <p class="sub">Models, studio, and professional images, all packaged into one.</p>
     <a class="btn light" href="/session/apply">Start with a short questionnaire</a>
   </div>
@@ -264,6 +271,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
         <li>20 edited photos in 7 days</li>
         <li>Two rounds of revisions</li>
         <li>High-res and web-size galleries</li>
+        <li>A 15 to 30 second social recap video, vertical or square, cut from the shoot for Instagram or TikTok.</li>
+        <li>A behind-the-scenes video: raw or lightly edited footage of the shoot for your socials.</li>
         <li>A pre-shoot strategy call</li>
         <li>Usage for organic social, web and paid ads</li>
         <li>50% deposit of $1,250 to book, and the other 50% ($1,250) before delivery</li>
