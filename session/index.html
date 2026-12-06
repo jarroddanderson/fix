@@ -89,6 +89,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 .pkg-top{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
 .pkg h2{font-size:clamp(34px,4.4vw,56px)}
 .price{font-family:var(--serif);font-weight:300;font-size:clamp(84px,11vw,150px);line-height:.9;letter-spacing:-.04em;color:var(--accent-deep);margin-top:20px}
+.pkg-inc{margin:0}
+.pkg-inc summary{display:flex;width:100%;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;font-family:var(--serif);font-size:clamp(21px,2.2vw,26px);font-weight:400;line-height:1.2;color:var(--fg);padding:4px 0 8px;list-style:none}
+.pkg-inc summary::-webkit-details-marker{display:none}
+.pkg-inc summary::marker{content:""}
+.pkg-inc summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pkg-inc summary::after{content:"+";font-family:var(--sans);font-size:22px;color:var(--accent-deep);flex:none}
+.pkg-inc[open] summary::after{content:"\2212"}
+.pkg-inc .list{margin-top:12px}
 .list{list-style:none}
 .list li{padding:20px 0 20px 34px;border-top:1px solid var(--border);position:relative;color:var(--ink-soft);font-size:16px}
 .list li:last-child{border-bottom:1px solid var(--border)}
@@ -258,11 +266,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
     <div class="pkg-top">
       <div>
         <div class="eyebrow">The package</div>
-        <h2>The $2,500 package</h2>
+        <h2>The Produced Campaign</h2>
         <div class="price">$2,500</div>
       </div>
       <div>
-      <ul class="list">
+      <details class="pkg-inc">
+        <summary aria-controls="pkg-inc-list" aria-expanded="false">What's included in the package</summary>
+        <ul class="list" id="pkg-inc-list">
         <li>For fashion and beauty brands anywhere</li>
         <li>2 models, cast from Jarrod's network</li>
         <li>3 studio hours, lights and backdrop included</li>
@@ -277,6 +287,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
         <li>Usage for organic social, web and paid ads</li>
         <li>50% deposit of $1,250 to book, and the other 50% ($1,250) before delivery</li>
       </ul>
+      </details>
       <a class="btn pkg-cta" href="/session/apply">Start with a short questionnaire</a>
       </div>
     </div>
@@ -333,6 +344,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 </div>
 </main>
 <script>
+(function(){
+  var d=document.querySelector('.pkg-inc');
+  if(!d)return;
+  var s=d.querySelector('summary');
+  function sync(){s.setAttribute('aria-expanded', d.open?'true':'false')}
+  d.addEventListener('toggle', sync);
+  sync();
+})();
 (function(){
   var qs=document.querySelectorAll('.qa button');
   for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
