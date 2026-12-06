@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>byjarrod session deposit</title>
+<meta name="robots" content="noindex" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#f8f7f4;--fg:#111110;--muted:#888884;--ink-soft:#4f4f49;--accent:#FF4F00;--accent-deep:#C43C00;--accent-soft:#C5E6A6;--border:#e2e0db;--white:#fff;--serif:"Cormorant Garamond",serif;--sans:"DM Sans",sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-deep)}
+.logo{padding:24px 60px;font-family:var(--serif);font-size:22px;font-weight:300}
+.logo em{font-style:italic;color:var(--accent)}
+.narrow{max-width:640px;margin:0 auto;padding:40px 24px 100px}
+h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(36px,5vw,54px);margin-bottom:18px}
+h2{font-size:30px;margin-bottom:12px}
+.eyebrow{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--accent)}
+.lead{color:var(--ink-soft);margin-bottom:32px}
+label.fld,legend{display:block;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+fieldset{border:0}
+.row{margin-bottom:22px}
+input[type=text],input[type=email],input[type=date],select,textarea{width:100%;padding:15px 16px;font-family:var(--sans);font-size:16px;color:var(--fg);background:var(--white);border:1px solid var(--border);border-radius:0;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--fg) 50%),linear-gradient(135deg,var(--fg) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.opts{display:flex;gap:24px;flex-wrap:wrap}
+.opts label{display:flex;gap:10px;align-items:center;font-size:16px;color:var(--ink-soft)}
+.opts input,.agree input{width:20px;height:20px;accent-color:var(--accent-deep);flex:none}
+.agree{display:flex;gap:12px;align-items:flex-start;margin:24px 0 28px;font-size:15px;color:var(--ink-soft)}
+.agree input{margin-top:3px}
+.btn{display:block;width:100%;padding:18px 40px;background:var(--fg);color:var(--white);font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border:none;cursor:pointer;transition:background .22s;text-align:center}
+.btn:hover{background:var(--accent)}
+.btn:disabled{opacity:.5;cursor:wait}
+.note{font-size:14px;color:var(--ink-soft);margin-top:18px;text-align:center}
+.err{color:var(--accent-deep);font-size:14px;margin-top:16px;text-align:center;min-height:1.4em}
+.msg{margin-top:24px;padding:18px 20px;border:2px solid var(--accent-deep);background:var(--white);color:var(--fg);font-weight:500}
+.msg[hidden]{display:none}
+.ph{display:inline-block;padding:2px 8px;border:1px solid var(--accent-deep);color:var(--accent-deep);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;white-space:nowrap}
+.sched{margin-top:40px;padding:24px;border:1px dashed var(--accent-deep)}
+.sched p{color:var(--ink-soft);margin-top:10px}
+.back{margin-top:40px;font-size:15px}
+@media(max-width:760px){.logo{padding:18px 24px}}
+</style>
+</head>
+<body>
+<div class="logo">by<em>jarrod</em></div>
+<main class="narrow">
+<div class="eyebrow">Step 4</div>
+<h1>Lock in your date</h1>
+<p class="lead">Pay the $1,250 deposit to lock in the shoot date you picked on the call. The other $1,250 is due before delivery.</p>
+<form id="bookForm" novalidate>
+  <div class="row"><label class="fld" for="date">Preferred shoot date</label><input type="date" id="date" name="date" /></div>
+  <label class="agree"><input type="checkbox" id="agree" name="agree" required /><span>I agree to the <a href="/session/terms/" target="_blank" rel="noopener">terms</a>.</span></label>
+  <button class="btn" type="submit" id="submitBtn">Pay $1,250 deposit</button>
+  <p class="note">$1,250 deposit today, the other $1,250 before delivery.</p>
+  <p class="err" id="err" role="alert" aria-live="polite"></p>
+</form>
+<p class="back"><a href="/session/">Back to the session page</a></p>
+</main>
+<script>
+(function(){
+  var f=document.getElementById('bookForm'),d=document.getElementById('date'),a=document.getElementById('agree'),b=document.getElementById('submitBtn'),e=document.getElementById('err');
+  d.min=new Date().toISOString().slice(0,10);
+  function show(m){e.textContent=m||''}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();show('');
+    if(!d.value){show('Please choose a preferred shoot date.');d.focus();return}
+    if(!a.checked){show('Please agree to the terms to continue.');a.focus();return}
+    b.disabled=true;
+    fetch('/api/session-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:d.value,agree:true})})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
+      .then(function(x){
+        if(x.ok&&x.j.url){window.location.href=x.j.url;return}
+        show(x.j.error||'Checkout is not configured yet.');b.disabled=false;
+      })
+      .catch(function(){show('Could not reach checkout. Please try again.');b.disabled=false});
+  });
+})();
+</script>
+</body>
+</html>
