@@ -26,14 +26,26 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 .btn.light:hover{background:var(--accent);color:var(--white)}
 
 /* hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:var(--white);overflow:hidden;background:#2a2625}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 22%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,8,.82) 0%,rgba(10,8,8,.5) 34%,rgba(10,8,8,.08) 62%,rgba(10,8,8,.25) 100%),linear-gradient(to right,rgba(10,8,8,.45),rgba(10,8,8,0) 60%)}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:var(--white);overflow:hidden;background:#1c1918}
+.slides{position:absolute;inset:0;z-index:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos-d,50% 15%);opacity:0;transition:opacity 1.4s ease-in-out}
+.slides img.on{opacity:1}
+.slides img:first-child{opacity:1}
+.slides.ready img:first-child{opacity:0}
+.slides.ready img:first-child.on{opacity:1}
+.s1{--pos-d:60% 10%;--pos-m:62% 8%}
+.s2{--m0:58%;--m1:76%;--pos-d:50% 36%;--pos-m:30% 38%}
+.s3{--pos-d:50% 22%;--pos-m:42% 20%}
+.s4{--pos-d:50% 14%;--pos-m:18% 12%}
+@media(min-width:761px) and (min-aspect-ratio:5/4){.slides img{object-fit:contain;object-position:right center;-webkit-mask-image:linear-gradient(to right,transparent var(--m0,51%),#000 var(--m1,70%));mask-image:linear-gradient(to right,transparent var(--m0,51%),#000 var(--m1,70%))}}
+@media(prefers-reduced-motion:reduce){.slides img{transition:none}.slides img:not(:first-child){display:none}}
+.hero::after{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,8,.82) 0%,rgba(10,8,8,.5) 34%,rgba(10,8,8,.08) 62%,rgba(10,8,8,.25) 100%),linear-gradient(to right,rgba(10,8,8,.45),rgba(10,8,8,0) 60%)}
 .mark{position:absolute;z-index:2;top:28px;left:60px;font-family:var(--serif);font-size:24px;font-weight:300;color:var(--white)}
 .mark em{font-style:italic;color:var(--accent)}
 .hero-inner{position:relative;z-index:2;width:100%;max-width:1160px;margin:0 auto;padding:0 60px 80px}
 .hero h1{font-size:clamp(40px,4.6vw,66px);max-width:700px;margin-bottom:22px;font-weight:400}
 .hero h1 span{display:block;font-style:italic;color:var(--accent-soft)}
+.hero .btn{margin-top:0}
 .hero p{font-size:17px;max-width:520px;color:rgba(255,255,255,.88);margin-bottom:34px;font-weight:300}
 
 /* proof */
@@ -51,6 +63,22 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 .list li::before{content:"";position:absolute;left:0;top:30px;width:16px;height:1px;background:var(--accent)}
 .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:70px}
 .strip img{width:100%;height:520px;object-fit:cover;object-position:50% 25%;display:block}
+
+
+/* faq */
+.faq{padding:30px 0 90px}
+.faq h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:40px}
+.faq-list{max-width:820px}
+.qa{border-top:1px solid var(--border)}
+.qa:last-child{border-bottom:1px solid var(--border)}
+.qa h3{font-family:var(--sans);font-size:inherit;letter-spacing:0;line-height:1.4;font-weight:500}
+.qa button{all:unset;box-sizing:border-box;display:flex;width:100%;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;cursor:pointer;font-family:var(--serif);font-size:clamp(21px,2.2vw,26px);font-weight:400;line-height:1.2;color:var(--fg)}
+.qa button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qa button::after{content:"+";font-family:var(--sans);font-size:22px;color:var(--accent-deep);flex:none}
+.qa button[aria-expanded=true]::after{content:"\2212"}
+.ans{padding:0 40px 22px 0;color:var(--ink-soft);font-size:16px}
+.ans[hidden]{display:none}
+.ph{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid var(--accent-deep);color:var(--accent-deep);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;vertical-align:1px;white-space:nowrap}
 
 /* steps */
 .steps{padding:90px 0 110px}
@@ -85,12 +113,14 @@ input[type=date]:focus{outline:2px solid var(--accent);outline-offset:1px}
  .mark{left:24px;top:22px;font-size:21px}
  .hero{min-height:88vh;min-height:88svh}
  .hero-inner{padding-bottom:44px}
- .hero img{object-position:62% 18%}
+ .slides img{object-position:var(--pos-m,50% 15%)}
  .hero p{font-size:16px;margin-bottom:26px}
  .proof{padding:36px 0}
  .pkg{padding:72px 0 40px}
  .strip{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:48px}
  .strip img{height:230px}
+ .faq{padding:20px 0 64px}
+ .ans{padding-right:8px}
  .steps{padding:64px 0 72px}
  .book{padding:72px 0}
 }
@@ -99,11 +129,16 @@ input[type=date]:focus{outline:2px solid var(--accent);outline-offset:1px}
 <body>
 <main>
 <section class="hero">
-  <img src="/images/img007_e8c666364c.jpg" alt="Model with a short dark bob in a fur trimmed corset top, photographed against a seamless grey studio backdrop" fetchpriority="high" />
+  <div class="slides" id="slides">
+    <img class="s1 on" src="/images/img007_e8c666364c.jpg" alt="Model with a short dark bob in a fur trimmed corset top, photographed against a seamless grey studio backdrop" fetchpriority="high" />
+    <img class="s2" src="/images/img037_0e7fa5264d.jpg" alt="Model in a ruched burgundy dress with tulle, seated on a seamless studio floor" loading="lazy" />
+    <img class="s3" src="/images/img046_a02c9f5de3.jpg" alt="Beauty portrait of a model with warm toned makeup against a grey studio backdrop" loading="lazy" />
+    <img class="s4" src="/images/img008_72c05eb91f.jpg" alt="Model with long dark hair resting a hand on her cheek against a warm brown studio backdrop" loading="lazy" />
+  </div>
   <div class="mark">by<em>jarrod</em></div>
   <div class="hero-inner">
-    <h1>Campaign images that look like the big brands. <span>One session. $2,500.</span></h1>
-    <p>A byjarrod studio shoot with two models, built for fashion and beauty brands that are ready to look the part.</p>
+    <h1>Campaign images that look like the big brands. <span>One session.</span></h1>
+    <p>Models, studio, and professional images, all packaged into one.</p>
     <a class="btn light" href="#book">Book your session</a>
   </div>
 </section>
@@ -138,6 +173,35 @@ input[type=date]:focus{outline:2px solid var(--accent);outline-offset:1px}
   </div>
 </section>
 
+<section class="faq">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2>Questions, answered</h2>
+    <div class="faq-list">
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">Who is this session for?</button></h3><div class="ans" id="a1" role="region" aria-labelledby="q1" hidden><p>Fashion and beauty brands, anywhere.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2">Who books the models?</button></h3><div class="ans" id="a2" role="region" aria-labelledby="q2" hidden><p>The two models are cast and booked for you.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">How many models are included?</button></h3><div class="ans" id="a3" role="region" aria-labelledby="q3" hidden><p>Two.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">How long is the shoot?</button></h3><div class="ans" id="a4" role="region" aria-labelledby="q4" hidden><p>Three studio hours, with lights and backdrop included.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5">Who directs and shoots the session?</button></h3><div class="ans" id="a5" role="region" aria-labelledby="q5" hidden><p>Creative direction and shooting are by Jarrod Anderson.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a6" id="q6">Is this a studio shoot or a location shoot?</button></h3><div class="ans" id="a6" role="region" aria-labelledby="q6" hidden><p>This session is in a professional studio. Lights and backdrop are included.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a7" id="q7">Is there a minimum brand size?</button></h3><div class="ans" id="a7" role="region" aria-labelledby="q7" hidden><p>No. It is built for fashion and beauty brands anywhere.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a8" id="q8">What do I receive?</button></h3><div class="ans" id="a8" role="region" aria-labelledby="q8" hidden><p>20 edited photos, delivered in 7 days.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a9" id="q9">When will the photos be delivered?</button></h3><div class="ans" id="a9" role="region" aria-labelledby="q9" hidden><p>In 7 days.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a10" id="q10">What usage is included?</button></h3><div class="ans" id="a10" role="region" aria-labelledby="q10" hidden><p>Usage rights for organic social, web and paid ads.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a11" id="q11">How do I book and pay?</button></h3><div class="ans" id="a11" role="region" aria-labelledby="q11" hidden><p>A $1,250 deposit books the date. The other $1,250 is due before delivery.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a12" id="q12">Is hair and makeup included?</button></h3><div class="ans" id="a12" role="region" aria-labelledby="q12" hidden><p>Hair and makeup are not listed in the package. If you want glam on the day, that can be arranged as an add-on. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a13" id="q13">Can I extend the usage rights?</button></h3><div class="ans" id="a13" role="region" aria-labelledby="q13" hidden><p>Extended or exclusive usage can be quoted if you need it beyond organic social, web and paid ads. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a14" id="q14">Can I reschedule?</button></h3><div class="ans" id="a14" role="region" aria-labelledby="q14" hidden><p>If you need to move the date, get in touch as soon as you can and a new date can be arranged when the studio is free. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a15" id="q15">What is the cancellation or refund policy?</button></h3><div class="ans" id="a15" role="region" aria-labelledby="q15" hidden><p>A cancellation policy has not been set yet. Ask before you book if you need the terms in writing. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a16" id="q16">Is rush delivery available?</button></h3><div class="ans" id="a16" role="region" aria-labelledby="q16" hidden><p>Rush delivery may be available depending on the calendar. Pricing for a faster turnaround is not set yet. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a17" id="q17">What if a model cannot make the shoot?</button></h3><div class="ans" id="a17" role="region" aria-labelledby="q17" hidden><p>If a booked model cannot attend, a replacement is arranged so the session can still go ahead. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a18" id="q18">Do you travel, and are there travel fees?</button></h3><div class="ans" id="a18" role="region" aria-labelledby="q18" hidden><p>This package is a studio session. Travel or a location shoot, if you want one, would be quoted separately. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a19" id="q19">How many revisions are included?</button></h3><div class="ans" id="a19" role="region" aria-labelledby="q19" hidden><p>A revision pass can be discussed after you see the 20 edited photos. A set number has not been fixed yet. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a20" id="q20">Who owns the raw files?</button></h3><div class="ans" id="a20" role="region" aria-labelledby="q20" hidden><p>The 20 edited photos are what you receive. Raw file access is not part of the listed package. <span class="ph">Placeholder, not final</span></p></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="steps">
   <div class="wrap">
     <h2>Booking in three steps</h2>
@@ -165,6 +229,24 @@ input[type=date]:focus{outline:2px solid var(--accent);outline-offset:1px}
 </section>
 </main>
 <script>
+(function(){
+  var qs=document.querySelectorAll('.qa button');
+  for(var i=0;i<qs.length;i++){qs[i].addEventListener('click',function(){
+    var o=this.getAttribute('aria-expanded')==='true';
+    this.setAttribute('aria-expanded',o?'false':'true');
+    document.getElementById(this.getAttribute('aria-controls')).hidden=o;
+  })}
+})();
+(function(){
+  var box=document.getElementById('slides');if(!box)return;
+  var fr=box.querySelectorAll('img');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||fr.length<2)return;
+  var cur=0,m=location.search.match(/[?&]frame=(\d)/);
+  function go(n){fr[cur].classList.remove('on');cur=n;fr[cur].classList.add('on')}
+  box.classList.add('ready');
+  if(m){go(Math.min(3,+m[1]));return}
+  setInterval(function(){go((cur+1)%fr.length)},5000);
+})();
 (function(){
   var f=document.getElementById('bookForm'),d=document.getElementById('date'),a=document.getElementById('agree'),b=document.getElementById('submitBtn'),e=document.getElementById('err');
   d.min=new Date().toISOString().slice(0,10);
