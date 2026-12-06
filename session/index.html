@@ -42,7 +42,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 .mark{position:absolute;z-index:2;top:28px;left:60px;font-family:var(--serif);font-size:24px;font-weight:300;color:var(--white)}
 .mark em{font-style:italic;color:var(--accent)}
 .hero-inner{position:relative;z-index:2;width:100%;max-width:1160px;margin:0 auto;padding:0 60px 80px}
-.hero h1{font-size:clamp(40px,4.6vw,66px);max-width:700px;margin-bottom:22px;font-weight:400}
+.hero h1{font-size:clamp(40px,4.6vw,66px);max-width:700px;margin-bottom:12px;font-weight:400}
+.hero .byline{font-size:14px;font-weight:300;color:rgba(255,255,255,.8);margin:0 0 16px;max-width:560px}
 .hero .btn{margin-top:0}
 .hero .sub{font-size:17px;max-width:520px;color:rgba(255,255,255,.88);margin-bottom:34px;font-weight:300}
 
@@ -105,9 +106,18 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 .book .wrap{max-width:640px;text-align:center}
 .book h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:36px}
 .book .eyebrow{justify-content:center}
-.btn{text-align:center}
+.btn{text-align:center;white-space:normal;max-width:100%}
+.pkg-cta{margin-top:28px;display:inline-block}
 .note{font-size:14px;color:var(--ink-soft);margin-top:18px;text-align:center}
 
+
+/* mobile sticky CTA, hidden on desktop */
+.sticky-cta{display:none}
+@media(max-width:760px){
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--white);border-top:1px solid var(--border);padding:12px 24px calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+  .sticky-cta.is-on{display:block}
+  .sticky-cta .btn{display:block;width:100%;padding:14px 16px}
+}
 @media(max-width:900px){
  .pkg-top{grid-template-columns:1fr;gap:44px}
 }
@@ -147,8 +157,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
   <div class="mark">by<em>jarrod</em></div>
   <div class="hero-inner">
     <h1>Campaign images that look like the big brands.</h1>
+    <p class="byline">A packaged studio session by Jarrod Anderson.</p>
     <p class="sub">Models, studio, and professional images, all packaged into one.</p>
-    <a class="btn light" href="/session/apply">Book your session</a>
+    <a class="btn light" href="/session/apply">Start with a short questionnaire</a>
   </div>
 </section>
 
@@ -192,6 +203,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
         <h2>The $2,500 package</h2>
         <div class="price">$2,500</div>
       </div>
+      <div>
       <ul class="list">
         <li>For fashion and beauty brands anywhere</li>
         <li>2 models, cast from Jarrod's network</li>
@@ -204,6 +216,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
         <li>Usage for organic social, web and paid ads</li>
         <li>50% deposit of $1,250 to book, and the other 50% ($1,250) before delivery</li>
       </ul>
+      <a class="btn pkg-cta" href="/session/apply">Start with a short questionnaire</a>
+      </div>
     </div>
     <div class="strip">
       <img src="/images/img037_0e7fa5264d.jpg" alt="Studio portrait of a model against a seamless backdrop" loading="lazy" />
@@ -218,26 +232,21 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
     <div class="eyebrow">FAQ</div>
     <h2>Questions, answered</h2>
     <div class="faq-list">
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">Who is this session for?</button></h3><div class="ans" id="a1" role="region" aria-labelledby="q1" hidden><p>Fashion and beauty brands, anywhere.</p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2">Who books the models?</button></h3><div class="ans" id="a2" role="region" aria-labelledby="q2" hidden><p>Jarrod casts the two models from his network. They are included in the package.</p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">Are product and flat lay shots included?</button></h3><div class="ans" id="a3" role="region" aria-labelledby="q3" hidden><p>Yes. Product and flat lay shots are included.</p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">How long is the shoot?</button></h3><div class="ans" id="a4" role="region" aria-labelledby="q4" hidden><p>Three studio hours, with lights and backdrop included.</p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5">Who directs and shoots the session?</button></h3><div class="ans" id="a5" role="region" aria-labelledby="q5" hidden><p>Creative direction and shooting are by Jarrod Anderson.</p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a6" id="q6">Is this a studio shoot or a location shoot?</button></h3><div class="ans" id="a6" role="region" aria-labelledby="q6" hidden><p>This session is in a professional studio. Lights and backdrop are included.</p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a7" id="q7">Is there a minimum brand size?</button></h3><div class="ans" id="a7" role="region" aria-labelledby="q7" hidden><p>No. It is built for fashion and beauty brands anywhere.</p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a8" id="q8">What do I receive?</button></h3><div class="ans" id="a8" role="region" aria-labelledby="q8" hidden><p>20 edited photos, delivered in 7 days, as high-res and web-size galleries.</p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a9" id="q9">What happens before the shoot?</button></h3><div class="ans" id="a9" role="region" aria-labelledby="q9" hidden><p>A pre-shoot strategy call is included. After you qualify, you schedule that call, pick your shoot date, and talk through the plan.</p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a10" id="q10">What usage is included?</button></h3><div class="ans" id="a10" role="region" aria-labelledby="q10" hidden><p>Usage rights for organic social, web and paid ads.</p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a11" id="q11">How do I book and pay?</button></h3><div class="ans" id="a11" role="region" aria-labelledby="q11" hidden><p>Four steps. First, fill out the short qualification questionnaire to see if you are a match for the $2,500 studio package. <span class="ph">Placeholder, not final</span> The questionnaire is a sample and is not connected yet. Second, if you qualify, you schedule a call. <span class="ph">Placeholder, not final</span> The call scheduler is not built yet. Third, you pick your shoot date on the call. Fourth, you pay the $1,250 deposit through the byjarrod checkout to lock the date in, using a private link sent to you after the call. The other $1,250 is due before delivery.</p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a12" id="q12">Is hair and makeup included?</button></h3><div class="ans" id="a12" role="region" aria-labelledby="q12" hidden><p>Hair and makeup are not included in the package. <span class="ph">Placeholder, not final</span></p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a13" id="q13">Can I extend the usage rights?</button></h3><div class="ans" id="a13" role="region" aria-labelledby="q13" hidden><p>Extended or exclusive usage can be quoted if you need it beyond organic social, web and paid ads. <span class="ph">Placeholder, not final</span></p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a14" id="q14">Can I reschedule?</button></h3><div class="ans" id="a14" role="region" aria-labelledby="q14" hidden><p>If you need to move the date, get in touch as soon as you can and a new date can be arranged when the studio is free. <span class="ph">Placeholder, not final</span></p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a15" id="q15">What is the cancellation or refund policy?</button></h3><div class="ans" id="a15" role="region" aria-labelledby="q15" hidden><p>A cancellation policy has not been set yet. Ask before you book if you need the terms in writing. <span class="ph">Placeholder, not final</span></p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a16" id="q16">Is rush delivery available?</button></h3><div class="ans" id="a16" role="region" aria-labelledby="q16" hidden><p>Rush delivery may be available depending on the calendar. Pricing for a faster turnaround is not set yet. <span class="ph">Placeholder, not final</span></p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a17" id="q17">What if a model cannot make the shoot?</button></h3><div class="ans" id="a17" role="region" aria-labelledby="q17" hidden><p>If a booked model cannot attend, a replacement is arranged so the session can still go ahead. <span class="ph">Placeholder, not final</span></p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a18" id="q18">Do you travel, and are there travel fees?</button></h3><div class="ans" id="a18" role="region" aria-labelledby="q18" hidden><p>This package is a studio session. Travel or a location shoot, if you want one, would be quoted separately. <span class="ph">Placeholder, not final</span></p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a19" id="q19">How many revisions are included?</button></h3><div class="ans" id="a19" role="region" aria-labelledby="q19" hidden><p>A revision pass can be discussed after you see the 20 edited photos. A set number has not been fixed yet. <span class="ph">Placeholder, not final</span></p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a20" id="q20">Who owns the raw files?</button></h3><div class="ans" id="a20" role="region" aria-labelledby="q20" hidden><p>The 20 edited photos are what you receive. Raw file access is not part of the listed package. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">How do I book and pay?</button></h3><div class="ans" id="a1" role="region" aria-labelledby="q1" hidden><p>Four steps. First, fill out the short qualification questionnaire to see if you are a match for the $2,500 studio package. <span class="ph">Placeholder, not final</span> The questionnaire is a sample and is not connected yet. Second, if you qualify, you schedule a call. <span class="ph">Placeholder, not final</span> The call scheduler is not built yet. Third, you pick your shoot date on the call. Fourth, you pay the $1,250 deposit through the byjarrod checkout to lock the date in, using a private link sent to you after the call. The other $1,250 is due before delivery.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2">What is the cancellation or refund policy?</button></h3><div class="ans" id="a2" role="region" aria-labelledby="q2" hidden><p>A cancellation policy has not been set yet. Ask before you book if you need the terms in writing. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">What usage is included?</button></h3><div class="ans" id="a3" role="region" aria-labelledby="q3" hidden><p>Usage rights for organic social, web and paid ads.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">Can I extend the usage rights?</button></h3><div class="ans" id="a4" role="region" aria-labelledby="q4" hidden><p>Extended or exclusive usage can be quoted if you need it beyond organic social, web and paid ads. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5">How many revisions are included?</button></h3><div class="ans" id="a5" role="region" aria-labelledby="q5" hidden><p>A revision pass can be discussed after you see the 20 edited photos. A set number has not been fixed yet. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a6" id="q6">Is hair and makeup included?</button></h3><div class="ans" id="a6" role="region" aria-labelledby="q6" hidden><p>Hair and makeup are not included in the package. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a7" id="q7">Who owns the raw files?</button></h3><div class="ans" id="a7" role="region" aria-labelledby="q7" hidden><p>The 20 edited photos are what you receive. Raw file access is not part of the listed package. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a8" id="q8">Who is this session for?</button></h3><div class="ans" id="a8" role="region" aria-labelledby="q8" hidden><p>Fashion and beauty brands, anywhere.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a9" id="q9">Is there a minimum brand size?</button></h3><div class="ans" id="a9" role="region" aria-labelledby="q9" hidden><p>No. It is built for fashion and beauty brands anywhere.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a10" id="q10">Is this a studio shoot or a location shoot?</button></h3><div class="ans" id="a10" role="region" aria-labelledby="q10" hidden><p>This session is in a professional studio. Lights and backdrop are included.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a11" id="q11">What happens before the shoot?</button></h3><div class="ans" id="a11" role="region" aria-labelledby="q11" hidden><p>A pre-shoot strategy call is included. After you qualify, you schedule that call, pick your shoot date, and talk through the plan.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a12" id="q12">Can I reschedule?</button></h3><div class="ans" id="a12" role="region" aria-labelledby="q12" hidden><p>If you need to move the date, get in touch as soon as you can and a new date can be arranged when the studio is free. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a13" id="q13">Is rush delivery available?</button></h3><div class="ans" id="a13" role="region" aria-labelledby="q13" hidden><p>Rush delivery may be available depending on the calendar. Pricing for a faster turnaround is not set yet. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a14" id="q14">What if a model cannot make the shoot?</button></h3><div class="ans" id="a14" role="region" aria-labelledby="q14" hidden><p>If a booked model cannot attend, a replacement is arranged so the session can still go ahead. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a15" id="q15">Do you travel, and are there travel fees?</button></h3><div class="ans" id="a15" role="region" aria-labelledby="q15" hidden><p>This package is a studio session. Travel or a location shoot, if you want one, would be quoted separately. <span class="ph">Placeholder, not final</span></p></div></div>
     </div>
   </div>
 </section>
@@ -256,12 +265,16 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 
 <section class="book" id="book">
   <div class="wrap">
-    <div class="eyebrow">Book</div>
-    <h2>Book your session</h2>
-    <a class="btn" href="/session/apply">Book your session</a>
-    <p class="note">Start with the short questionnaire. The $1,250 deposit is paid after the call.</p>
+    <div class="eyebrow">Get started</div>
+    <h2>See if this package is a match</h2>
+    <a class="btn" href="/session/apply">Start with a short questionnaire</a>
+    <p class="note">The $1,250 deposit is paid after the call.</p>
   </div>
 </section>
+
+<div class="sticky-cta" id="sticky-cta">
+  <a class="btn" href="/session/apply">Start with a short questionnaire</a>
+</div>
 </main>
 <script>
 (function(){
@@ -281,6 +294,28 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
   box.classList.add('ready');
   if(m){go(Math.min(3,+m[1]));return}
   setInterval(function(){go((cur+1)%fr.length)},5000);
+})();
+(function(){
+  var bar=document.getElementById('sticky-cta');
+  var hero=document.querySelector('.hero');
+  var book=document.getElementById('book');
+  if(!bar||!hero||!book||!window.IntersectionObserver)return;
+  var heroIn=true, bookIn=false;
+  function sync(){
+    var on=window.matchMedia('(max-width:760px)').matches && !heroIn && !bookIn;
+    bar.classList.toggle('is-on', on);
+    document.body.style.paddingBottom = on ? (bar.offsetHeight+'px') : '';
+  }
+  var io=new IntersectionObserver(function(entries){
+    for(var i=0;i<entries.length;i++){
+      if(entries[i].target===hero) heroIn=entries[i].isIntersecting;
+      if(entries[i].target===book) bookIn=entries[i].isIntersecting;
+    }
+    sync();
+  }, {threshold:0});
+  io.observe(hero);
+  io.observe(book);
+  window.addEventListener('resize', sync);
 })();
 </script>
 </body>
