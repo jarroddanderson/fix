@@ -43,22 +43,26 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 .mark em{font-style:italic;color:var(--accent)}
 .hero-inner{position:relative;z-index:2;width:100%;max-width:1160px;margin:0 auto;padding:0 60px 80px}
 .hero h1{font-size:clamp(40px,4.6vw,66px);max-width:700px;margin-bottom:22px;font-weight:400}
-.hero h1 span{display:block;font-style:italic;color:var(--accent-soft)}
 .hero .btn{margin-top:0}
-.hero .intro{font-size:13px;font-weight:400;letter-spacing:.04em;color:rgba(255,255,255,.82);margin:0 0 16px;max-width:640px}
 .hero .sub{font-size:17px;max-width:520px;color:rgba(255,255,255,.88);margin-bottom:34px;font-weight:300}
 
-/* trusted by */
+/* trusted by, homepage-style duplicated-track marquee */
 .clients-bar{background:var(--white);padding:28px 60px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:40px}
 .clients-lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex-shrink:0}
-.logo-show{position:relative;flex:1;height:36px;min-width:0}
-.logo-show .lg{position:absolute;left:0;top:0;height:100%;width:180px;max-width:100%;display:flex;align-items:center;opacity:0;transition:opacity 1.2s ease-in-out}
-.logo-show .lg.on{opacity:1}
-.logo-show .lg img{display:block;height:30px;width:auto;max-width:170px;object-fit:contain;opacity:.85}
-.logo-show .lg span{font-family:var(--serif);font-size:28px;line-height:30px;font-weight:300;color:var(--fg);letter-spacing:.04em;opacity:.85;white-space:nowrap}
-.logo-show.static{display:flex;flex-wrap:wrap;gap:16px 36px;height:auto;align-items:center}
-.logo-show.static .lg{position:static;opacity:1;width:auto;height:30px;transition:none}
-@media(prefers-reduced-motion:reduce){.logo-show{display:flex;flex-wrap:wrap;gap:16px 36px;height:auto;align-items:center}.logo-show .lg{position:static;opacity:1;width:auto;height:30px;transition:none}}
+.marquee-wrap{overflow:hidden;flex:1;min-width:0;position:relative}
+.marquee-track{display:flex;align-items:center;width:max-content;animation:marquee 20s linear infinite;will-change:transform}
+.marquee-track:hover{animation-play-state:paused}
+.marquee-set{display:flex;align-items:center;gap:48px;padding-right:48px;flex-shrink:0}
+.marquee-set .lg{display:flex;align-items:center;height:30px;flex-shrink:0}
+.marquee-set .lg img{display:block;height:30px;width:auto;max-width:170px;object-fit:contain;opacity:.85}
+.marquee-set .lg span{font-family:var(--serif);font-size:28px;line-height:30px;font-weight:300;color:var(--fg);letter-spacing:.04em;opacity:.85;white-space:nowrap}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track{animation:none;flex-wrap:wrap;width:auto}
+  .marquee-set{flex-wrap:wrap;gap:16px 36px;padding-right:0}
+  .marquee-set.clone{display:none}
+}
+
 
 /* package */
 .pkg{padding:110px 0 60px}
@@ -121,7 +125,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
  .slides img{object-position:var(--pos-m,50% 15%)}
  .hero .sub{font-size:16px;margin-bottom:26px}
  .clients-bar{padding:20px 24px;gap:20px}
- .logo-show .lg{width:150px}
  .pkg{padding:72px 0 40px}
  .strip{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:48px}
  .strip img{height:230px}
@@ -143,8 +146,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
   </div>
   <div class="mark">by<em>jarrod</em></div>
   <div class="hero-inner">
-    <p class="intro">A studio shoot with two models, built for fashion and beauty brands.</p>
-    <h1>Campaign images that look like the big brands. <span>One session.</span></h1>
+    <h1>Campaign images that look like the big brands.</h1>
     <p class="sub">Models, studio, and professional images, all packaged into one.</p>
     <a class="btn light" href="/session/apply">Book your session</a>
   </div>
@@ -152,17 +154,33 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 
 <section class="clients-bar" aria-label="Trusted by">
   <p class="clients-lbl">Trusted by</p>
-  <div class="logo-show" id="logos">
-    <div class="lg"><img src="/images/logos/timberland.png" alt="Timberland" loading="lazy" /></div>
-    <div class="lg"><span>SpringHill</span></div>
-    <div class="lg"><span>Essence</span></div>
-    <div class="lg"><img src="/images/logos/nike.png" alt="Nike" loading="lazy" /></div>
-    <div class="lg"><img src="/images/logos/puma.png" alt="PUMA" loading="lazy" /></div>
-    <div class="lg"><img src="/images/logos/spotify.png" alt="Spotify" loading="lazy" /></div>
-    <div class="lg"><img src="/images/logos/clinique.png" alt="Clinique" loading="lazy" /></div>
-    <div class="lg"><span>Fenty</span></div>
-    <div class="lg"><img src="/images/logos/footlocker.png" alt="Foot Locker" loading="lazy" /></div>
-    <div class="lg"><img src="/images/logos/kennethcole.png" alt="Kenneth Cole" loading="lazy" /></div>
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+    <div class="marquee-set">
+      <div class="lg"><img src="/images/logos/timberland.png" alt="Timberland" /></div>
+      <div class="lg"><span>SpringHill</span></div>
+      <div class="lg"><span>Essence</span></div>
+      <div class="lg"><img src="/images/logos/nike.png" alt="Nike" /></div>
+      <div class="lg"><img src="/images/logos/puma.png" alt="PUMA" /></div>
+      <div class="lg"><img src="/images/logos/spotify.png" alt="Spotify" /></div>
+      <div class="lg"><img src="/images/logos/clinique.png" alt="Clinique" /></div>
+      <div class="lg"><span>Fenty</span></div>
+      <div class="lg"><img src="/images/logos/footlocker.png" alt="Foot Locker" /></div>
+      <div class="lg"><img src="/images/logos/kennethcole.png" alt="Kenneth Cole" /></div>
+    </div>
+    <div class="marquee-set clone" aria-hidden="true">
+      <div class="lg"><img src="/images/logos/timberland.png" alt="" /></div>
+      <div class="lg"><span>SpringHill</span></div>
+      <div class="lg"><span>Essence</span></div>
+      <div class="lg"><img src="/images/logos/nike.png" alt="" /></div>
+      <div class="lg"><img src="/images/logos/puma.png" alt="" /></div>
+      <div class="lg"><img src="/images/logos/spotify.png" alt="" /></div>
+      <div class="lg"><img src="/images/logos/clinique.png" alt="" /></div>
+      <div class="lg"><span>Fenty</span></div>
+      <div class="lg"><img src="/images/logos/footlocker.png" alt="" /></div>
+      <div class="lg"><img src="/images/logos/kennethcole.png" alt="" /></div>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -263,13 +281,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
   box.classList.add('ready');
   if(m){go(Math.min(3,+m[1]));return}
   setInterval(function(){go((cur+1)%fr.length)},5000);
-})();
-(function(){
-  var box=document.getElementById('logos');if(!box)return;
-  var it=box.querySelectorAll('.lg');
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||it.length<2){box.classList.add('static');return}
-  var c=0;it[0].classList.add('on');
-  setInterval(function(){it[c].classList.remove('on');c=(c+1)%it.length;it[c].classList.add('on')},4500);
 })();
 </script>
 </body>
