@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>byjarrod studio session</title>
+<meta name="description" content="A byjarrod studio shoot with two models, built for fashion and beauty brands that are ready to look the part." />
+<meta name="robots" content="noindex" />
+<meta property="og:title" content="byjarrod studio session" />
+<meta property="og:description" content="A byjarrod studio shoot with two models, built for fashion and beauty brands that are ready to look the part." />
+<meta property="og:image" content="/images/img007_e8c666364c.jpg" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#f8f7f4;--fg:#111110;--muted:#888884;--ink-soft:#4f4f49;--accent:#FF4F00;--accent-deep:#C43C00;--accent-soft:#C5E6A6;--border:#e2e0db;--white:#fff;--serif:"Cormorant Garamond",serif;--sans:"DM Sans",sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-height:1.02}
+.wrap{max-width:1160px;margin:0 auto;padding:0 60px}
+.eyebrow{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--accent)}
+.btn{display:inline-block;padding:18px 40px;background:var(--fg);color:var(--white);font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:background .22s}
+.btn:hover{background:var(--accent)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn.light{background:var(--white);color:var(--fg)}
+.btn.light:hover{background:var(--accent);color:var(--white)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:var(--white);overflow:hidden;background:#2a2625}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 22%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,8,.82) 0%,rgba(10,8,8,.5) 34%,rgba(10,8,8,.08) 62%,rgba(10,8,8,.25) 100%),linear-gradient(to right,rgba(10,8,8,.45),rgba(10,8,8,0) 60%)}
+.mark{position:absolute;z-index:2;top:28px;left:60px;font-family:var(--serif);font-size:24px;font-weight:300;color:var(--white)}
+.mark em{font-style:italic;color:var(--accent)}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1160px;margin:0 auto;padding:0 60px 80px}
+.hero h1{font-size:clamp(40px,4.6vw,66px);max-width:700px;margin-bottom:22px;font-weight:400}
+.hero h1 span{display:block;font-style:italic;color:var(--accent-soft)}
+.hero p{font-size:17px;max-width:520px;color:rgba(255,255,255,.88);margin-bottom:34px;font-weight:300}
+
+/* proof */
+.proof{background:var(--fg);color:var(--white);padding:44px 0;text-align:center}
+.proof p{font-family:var(--serif);font-size:clamp(21px,2.4vw,30px);font-weight:300;line-height:1.35;max-width:900px;margin:0 auto;padding:0 24px}
+
+/* package */
+.pkg{padding:110px 0 60px}
+.pkg-top{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.pkg h2{font-size:clamp(34px,4.4vw,56px)}
+.price{font-family:var(--serif);font-weight:300;font-size:clamp(84px,11vw,150px);line-height:.9;letter-spacing:-.04em;color:var(--accent-deep);margin-top:20px}
+.list{list-style:none}
+.list li{padding:20px 0 20px 34px;border-top:1px solid var(--border);position:relative;color:var(--ink-soft);font-size:16px}
+.list li:last-child{border-bottom:1px solid var(--border)}
+.list li::before{content:"";position:absolute;left:0;top:30px;width:16px;height:1px;background:var(--accent)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:70px}
+.strip img{width:100%;height:520px;object-fit:cover;object-position:50% 25%;display:block}
+
+/* steps */
+.steps{padding:90px 0 110px}
+.steps h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:56px}
+.step-row{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.step{border-top:1px solid var(--fg);padding-top:24px}
+.num{font-family:var(--serif);font-size:clamp(72px,8vw,110px);font-weight:300;line-height:.9;color:var(--accent)}
+.step p{font-family:var(--serif);font-size:clamp(24px,2.4vw,32px);line-height:1.15;margin-top:18px;font-weight:400}
+
+/* book */
+.book{background:var(--white);border-top:1px solid var(--border);padding:110px 0}
+.book .wrap{max-width:640px;text-align:center}
+.book h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:36px}
+.book .eyebrow{justify-content:center}
+form{text-align:left}
+label.fld{display:block;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+input[type=date]{width:100%;padding:16px;font-family:var(--sans);font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:0}
+input[type=date]:focus{outline:2px solid var(--accent);outline-offset:1px}
+.agree{display:flex;gap:12px;align-items:flex-start;margin:24px 0 28px;font-size:15px;color:var(--ink-soft)}
+.agree input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent-deep);flex:none}
+.agree a{color:var(--accent-deep)}
+.book .btn{width:100%;text-align:center}
+.note{font-size:14px;color:var(--ink-soft);margin-top:18px;text-align:center}
+.err{color:var(--accent-deep);font-size:14px;margin-top:16px;text-align:center;min-height:1.4em}
+
+@media(max-width:900px){
+ .pkg-top{grid-template-columns:1fr;gap:44px}
+ .step-row{grid-template-columns:1fr;gap:36px}
+}
+@media(max-width:760px){
+ .wrap,.hero-inner{padding-left:24px;padding-right:24px}
+ .mark{left:24px;top:22px;font-size:21px}
+ .hero{min-height:88vh;min-height:88svh}
+ .hero-inner{padding-bottom:44px}
+ .hero img{object-position:62% 18%}
+ .hero p{font-size:16px;margin-bottom:26px}
+ .proof{padding:36px 0}
+ .pkg{padding:72px 0 40px}
+ .strip{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:48px}
+ .strip img{height:230px}
+ .steps{padding:64px 0 72px}
+ .book{padding:72px 0}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <img src="/images/img007_e8c666364c.jpg" alt="Model with a short dark bob in a fur trimmed corset top, photographed against a seamless grey studio backdrop" fetchpriority="high" />
+  <div class="mark">by<em>jarrod</em></div>
+  <div class="hero-inner">
+    <h1>Campaign images that look like the big brands. <span>One session. $2,500.</span></h1>
+    <p>A byjarrod studio shoot with two models, built for fashion and beauty brands that are ready to look the part.</p>
+    <a class="btn light" href="#book">Book your session</a>
+  </div>
+</section>
+
+<section class="proof">
+  <p>Shot by the photographer behind PUMA's global campaign, LeBron James portraits for SpringHill, and Timberland x Foot Locker NYC.</p>
+</section>
+
+<section class="pkg">
+  <div class="wrap">
+    <div class="pkg-top">
+      <div>
+        <div class="eyebrow">The package</div>
+        <h2>The $2,500 package</h2>
+        <div class="price">$2,500</div>
+      </div>
+      <ul class="list">
+        <li>For fashion and beauty brands anywhere</li>
+        <li>2 models, cast and booked for you</li>
+        <li>3 studio hours, lights and backdrop included</li>
+        <li>Creative direction and shooting by Jarrod Anderson</li>
+        <li>20 edited photos in 7 days</li>
+        <li>Usage for organic social, web and paid ads</li>
+        <li>50% deposit of $1,250 to book, and the other 50% ($1,250) before delivery</li>
+      </ul>
+    </div>
+    <div class="strip">
+      <img src="/images/img037_0e7fa5264d.jpg" alt="Studio portrait of a model against a seamless backdrop" loading="lazy" />
+      <img src="/images/img046_a02c9f5de3.jpg" alt="Model posed in a fashion look in a studio" loading="lazy" />
+      <img src="/images/img008_72c05eb91f.jpg" alt="Beauty portrait of a model in a studio" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <h2>Booking in three steps</h2>
+    <div class="step-row">
+      <div class="step"><div class="num">1</div><p>Pick your date.</p></div>
+      <div class="step"><div class="num">2</div><p>Agree to the terms.</p></div>
+      <div class="step"><div class="num">3</div><p>Pay the $1,250 deposit and you're booked. No call needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="eyebrow">Book</div>
+    <h2>Book your session</h2>
+    <form id="bookForm" novalidate>
+      <label class="fld" for="date">Preferred shoot date</label>
+      <input type="date" id="date" name="date" />
+      <label class="agree"><input type="checkbox" id="agree" name="agree" required /><span>I agree to the <a href="/session/terms/" target="_blank" rel="noopener">terms</a>.</span></label>
+      <button class="btn" type="submit" id="submitBtn">Book your session</button>
+      <p class="note">$1,250 deposit today, the other $1,250 before delivery.</p>
+      <p class="err" id="err" role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+  var f=document.getElementById('bookForm'),d=document.getElementById('date'),a=document.getElementById('agree'),b=document.getElementById('submitBtn'),e=document.getElementById('err');
+  d.min=new Date().toISOString().slice(0,10);
+  function show(m){e.textContent=m||''}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();show('');
+    if(!d.value){show('Please choose a preferred shoot date.');d.focus();return}
+    if(!a.checked){show('Please agree to the terms to continue.');a.focus();return}
+    b.disabled=true;
+    fetch('/api/session-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:d.value,agree:true})})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
+      .then(function(x){
+        if(x.ok&&x.j.url){window.location.href=x.j.url;return}
+        show(x.j.error||'Checkout is not configured yet.');b.disabled=false;
+      })
+      .catch(function(){show('Could not reach checkout. Please try again.');b.disabled=false});
+  });
+})();
+</script>
+</body>
+</html>
