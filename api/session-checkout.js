@@ -40,7 +40,7 @@ module.exports = async function handler(req, res) {
   p.set('mode', 'payment');
   p.set('submit_type', 'book');
   p.set('success_url', origin + '/session/success/?session_id={CHECKOUT_SESSION_ID}');
-  p.set('cancel_url', origin + '/session/');
+  p.set('cancel_url', origin + '/session/deposit/');
   p.set('line_items[0][quantity]', '1');
   p.set('line_items[0][price_data][currency]', 'usd');
   p.set('line_items[0][price_data][unit_amount]', String(DEPOSIT_CENTS));

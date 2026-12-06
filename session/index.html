@@ -86,27 +86,22 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 .step-row{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
 .step{border-top:1px solid var(--fg);padding-top:24px}
 .num{font-family:var(--serif);font-size:clamp(72px,8vw,110px);font-weight:300;line-height:.9;color:var(--accent)}
-.step p{font-family:var(--serif);font-size:clamp(24px,2.4vw,32px);line-height:1.15;margin-top:18px;font-weight:400}
+.step p{font-family:var(--serif);font-size:clamp(21px,1.9vw,26px);line-height:1.15;margin-top:18px;font-weight:400}
 
 /* book */
 .book{background:var(--white);border-top:1px solid var(--border);padding:110px 0}
 .book .wrap{max-width:640px;text-align:center}
 .book h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:36px}
 .book .eyebrow{justify-content:center}
-form{text-align:left}
-label.fld{display:block;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
-input[type=date]{width:100%;padding:16px;font-family:var(--sans);font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:0}
-input[type=date]:focus{outline:2px solid var(--accent);outline-offset:1px}
-.agree{display:flex;gap:12px;align-items:flex-start;margin:24px 0 28px;font-size:15px;color:var(--ink-soft)}
-.agree input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent-deep);flex:none}
-.agree a{color:var(--accent-deep)}
-.book .btn{width:100%;text-align:center}
+.btn{text-align:center}
 .note{font-size:14px;color:var(--ink-soft);margin-top:18px;text-align:center}
-.err{color:var(--accent-deep);font-size:14px;margin-top:16px;text-align:center;min-height:1.4em}
 
 @media(max-width:900px){
  .pkg-top{grid-template-columns:1fr;gap:44px}
- .step-row{grid-template-columns:1fr;gap:36px}
+ .step-row{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media(max-width:600px){
+ .step-row{grid-template-columns:1fr;gap:32px}
 }
 @media(max-width:760px){
  .wrap,.hero-inner{padding-left:24px;padding-right:24px}
@@ -139,7 +134,7 @@ input[type=date]:focus{outline:2px solid var(--accent);outline-offset:1px}
   <div class="hero-inner">
     <h1>Campaign images that look like the big brands. <span>One session.</span></h1>
     <p>Models, studio, and professional images, all packaged into one.</p>
-    <a class="btn light" href="#book">Book your session</a>
+    <a class="btn light" href="/session/apply">Book your session</a>
   </div>
 </section>
 
@@ -188,7 +183,7 @@ input[type=date]:focus{outline:2px solid var(--accent);outline-offset:1px}
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a8" id="q8">What do I receive?</button></h3><div class="ans" id="a8" role="region" aria-labelledby="q8" hidden><p>20 edited photos, delivered in 7 days.</p></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a9" id="q9">When will the photos be delivered?</button></h3><div class="ans" id="a9" role="region" aria-labelledby="q9" hidden><p>In 7 days.</p></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a10" id="q10">What usage is included?</button></h3><div class="ans" id="a10" role="region" aria-labelledby="q10" hidden><p>Usage rights for organic social, web and paid ads.</p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a11" id="q11">How do I book and pay?</button></h3><div class="ans" id="a11" role="region" aria-labelledby="q11" hidden><p>A $1,250 deposit books the date. The other $1,250 is due before delivery.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a11" id="q11">How do I book and pay?</button></h3><div class="ans" id="a11" role="region" aria-labelledby="q11" hidden><p>Four steps. First, fill out the short qualification questionnaire to see if you are a match for the $2,500 studio package. <span class="ph">Placeholder, not final</span> The questionnaire is a sample and is not connected yet. Second, if you qualify, you schedule a call. <span class="ph">Placeholder, not final</span> The call scheduler is not built yet. Third, you pick your shoot date on the call. Fourth, you pay the $1,250 deposit through the byjarrod checkout to lock the date in, using a private link sent to you after the call. The other $1,250 is due before delivery.</p></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a12" id="q12">Is hair and makeup included?</button></h3><div class="ans" id="a12" role="region" aria-labelledby="q12" hidden><p>Hair and makeup are not listed in the package. If you want glam on the day, that can be arranged as an add-on. <span class="ph">Placeholder, not final</span></p></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a13" id="q13">Can I extend the usage rights?</button></h3><div class="ans" id="a13" role="region" aria-labelledby="q13" hidden><p>Extended or exclusive usage can be quoted if you need it beyond organic social, web and paid ads. <span class="ph">Placeholder, not final</span></p></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a14" id="q14">Can I reschedule?</button></h3><div class="ans" id="a14" role="region" aria-labelledby="q14" hidden><p>If you need to move the date, get in touch as soon as you can and a new date can be arranged when the studio is free. <span class="ph">Placeholder, not final</span></p></div></div>
@@ -204,11 +199,12 @@ input[type=date]:focus{outline:2px solid var(--accent);outline-offset:1px}
 
 <section class="steps">
   <div class="wrap">
-    <h2>Booking in three steps</h2>
+    <h2>Booking in four steps</h2>
     <div class="step-row">
-      <div class="step"><div class="num">1</div><p>Pick your date.</p></div>
-      <div class="step"><div class="num">2</div><p>Agree to the terms.</p></div>
-      <div class="step"><div class="num">3</div><p>Pay the $1,250 deposit and you're booked. No call needed.</p></div>
+      <div class="step"><div class="num">1</div><p>Fill out a short qualification questionnaire to see if you're a match for the $2,500 studio package.</p></div>
+      <div class="step"><div class="num">2</div><p>If you qualify, schedule a call.</p></div>
+      <div class="step"><div class="num">3</div><p>Pick your shoot date on the call.</p></div>
+      <div class="step"><div class="num">4</div><p>Pay the $1,250 deposit through the byjarrod checkout to lock the date in.</p></div>
     </div>
   </div>
 </section>
@@ -217,14 +213,8 @@ input[type=date]:focus{outline:2px solid var(--accent);outline-offset:1px}
   <div class="wrap">
     <div class="eyebrow">Book</div>
     <h2>Book your session</h2>
-    <form id="bookForm" novalidate>
-      <label class="fld" for="date">Preferred shoot date</label>
-      <input type="date" id="date" name="date" />
-      <label class="agree"><input type="checkbox" id="agree" name="agree" required /><span>I agree to the <a href="/session/terms/" target="_blank" rel="noopener">terms</a>.</span></label>
-      <button class="btn" type="submit" id="submitBtn">Book your session</button>
-      <p class="note">$1,250 deposit today, the other $1,250 before delivery.</p>
-      <p class="err" id="err" role="alert" aria-live="polite"></p>
-    </form>
+    <a class="btn" href="/session/apply">Book your session</a>
+    <p class="note">Start with the short questionnaire. The $1,250 deposit is paid after the call.</p>
   </div>
 </section>
 </main>
@@ -246,24 +236,6 @@ input[type=date]:focus{outline:2px solid var(--accent);outline-offset:1px}
   box.classList.add('ready');
   if(m){go(Math.min(3,+m[1]));return}
   setInterval(function(){go((cur+1)%fr.length)},5000);
-})();
-(function(){
-  var f=document.getElementById('bookForm'),d=document.getElementById('date'),a=document.getElementById('agree'),b=document.getElementById('submitBtn'),e=document.getElementById('err');
-  d.min=new Date().toISOString().slice(0,10);
-  function show(m){e.textContent=m||''}
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault();show('');
-    if(!d.value){show('Please choose a preferred shoot date.');d.focus();return}
-    if(!a.checked){show('Please agree to the terms to continue.');a.focus();return}
-    b.disabled=true;
-    fetch('/api/session-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:d.value,agree:true})})
-      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
-      .then(function(x){
-        if(x.ok&&x.j.url){window.location.href=x.j.url;return}
-        show(x.j.error||'Checkout is not configured yet.');b.disabled=false;
-      })
-      .catch(function(){show('Could not reach checkout. Please try again.');b.disabled=false});
-  });
 })();
 </script>
 </body>
