@@ -75,6 +75,9 @@ nav.scrolled .nav-hamburger span{background:rgba(255,255,255,.75)}
 .pov span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .pov-exp{display:none;position:absolute;top:14px;right:14px;width:30px;height:30px;border:1px solid rgba(255,255,255,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font-size:13px;pointer-events:none}
 
+.couch-cta{position:absolute;bottom:0;left:0;right:0;display:block;padding:11px 10px;background:var(--white);border-top:2px solid var(--accent);color:var(--fg);text-decoration:none;font-size:11px;letter-spacing:.13em;text-transform:uppercase;text-align:center;transition:all .2s;z-index:10;cursor:pointer;font-weight:500}
+.couch-cta:hover{background:var(--accent);color:var(--white)}
+
 .lightbox{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:20px}
 .lightbox.open{display:flex}
 .lb-inner{position:relative;max-width:90vw;max-height:90vh}
@@ -433,7 +436,7 @@ input[type="date"].finput::-webkit-calendar-picker-indicator{filter:invert(1);op
   <a class="nav-logo" href="#home">by<em>jarrod</em></a>
   <ul class="nav-links">
     <li><a href="#portfolio">Portfolio</a></li>
-    <li><a href="#work-with-me">Sessions</a></li>
+    <li><a href="/session/">Sessions</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#estimator">Contact</a></li>
@@ -447,7 +450,7 @@ input[type="date"].finput::-webkit-calendar-picker-indicator{filter:invert(1);op
   <button class="nav-close-btn" onclick="closeMenu()" aria-label="Close menu">&times;</button>
   <ul>
     <li><a href="#portfolio" onclick="closeMenu()">Portfolio</a></li>
-    <li><a href="#work-with-me" onclick="closeMenu()">Sessions</a></li>
+    <li><a href="/session/" onclick="closeMenu()">Sessions</a></li>
     <li><a href="#about" onclick="closeMenu()">About</a></li>
     <li><a href="#faq" onclick="closeMenu()">FAQ</a></li>
     <li><a href="#estimator" onclick="closeMenu()">Contact</a></li>
@@ -522,7 +525,7 @@ input[type="date"].finput::-webkit-calendar-picker-indicator{filter:invert(1);op
 <div class="pi" data-cat="editorial" onclick="openLB(0)"><img loading="lazy" src="images/img003_11e4de0dbe.jpg" alt=""></div>
 <div class="pi" data-cat="portrait" onclick="openLB(8)"><img loading="lazy" src="images/img004_cd64e571f5.jpg" alt=""></div>
 <div class="pi" data-cat="editorial" onclick="openLB(9)"><img loading="lazy" src="images/img005_7e0713fd2f.jpg"></div>
-<div class="pi" data-cat="campaign" onclick="openLB(0)"><img loading="lazy" src="images/img006_d775a38bc4.jpg" alt=""></div>
+<div class="pi" data-cat="campaign" onclick="openLB(0)"><img loading="lazy" src="images/img006_d775a38bc4.jpg" alt=""><a href="/session/" class="couch-cta" onclick="event.stopPropagation()">The Produced Campaign</a></div>
 <div class="pi" data-cat="editorial" onclick="openLB(3)"><img loading="lazy" src="images/img007_e8c666364c.jpg" alt=""></div>
 <div class="pi" data-cat="campaign" onclick="openLB(0)"><img loading="lazy" src="images/img008_72c05eb91f.jpg" alt=""></div>
 <div class="pi" data-cat="editorial" onclick="openLB(16)"><img loading="lazy" src="images/img009_978b9f9253.jpg"></div>
