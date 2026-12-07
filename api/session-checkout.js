@@ -1,7 +1,10 @@
-// Creates a TEST-MODE Stripe Checkout Session for the byjarrod $1,250 session deposit.
-// Requires env STRIPE_SECRET_KEY (or STRIPE_TEST_SECRET_KEY) set to an sk_test_ key. Never logs the key.
+// Creates a TEST-MODE Stripe Checkout Session for the byjarrod The Produced Campaign $1,250 deposit.
+// Uses the Purple Spider Agency Stripe account. Jarrod adds the PSA TEST key himself as
+// STRIPE_SECRET_KEY (or STRIPE_TEST_SECRET_KEY) on Vercel project fix, Preview.
+// Never log or print the key. Do not use a Jarvis key or a hardcoded price ID from another account.
 
 const DEPOSIT_CENTS = 125000;
+const PRODUCT_NAME = 'byjarrod \u2014 The Produced Campaign (deposit)';
 
 function allowedOrigin(req) {
   const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
@@ -36,6 +39,9 @@ module.exports = async function handler(req, res) {
   const origin = allowedOrigin(req);
   if (!origin) return res.status(400).json({ error: 'Unknown host.' });
 
+  // Success and cancel stay on this request origin (fix preview or byjarrod.com). Never send customers to a Jarvis or PSA URL.
+  const description = 'Pay the $1,250 deposit to lock in the shoot date you picked on the call. The other $1,250 is due before delivery. Preferred date: ' + date + '.';
+
   const p = new URLSearchParams();
   p.set('mode', 'payment');
   p.set('submit_type', 'book');
@@ -44,8 +50,8 @@ module.exports = async function handler(req, res) {
   p.set('line_items[0][quantity]', '1');
   p.set('line_items[0][price_data][currency]', 'usd');
   p.set('line_items[0][price_data][unit_amount]', String(DEPOSIT_CENTS));
-  p.set('line_items[0][price_data][product_data][name]', 'byjarrod studio session deposit');
-  p.set('line_items[0][price_data][product_data][description]', 'Deposit to book your byjarrod studio session. Preferred date: ' + date + '. The other $1,250 is due before delivery.');
+  p.set('line_items[0][price_data][product_data][name]', PRODUCT_NAME);
+  p.set('line_items[0][price_data][product_data][description]', description);
   p.set('billing_address_collection', 'auto');
   p.set('phone_number_collection[enabled]', 'true');
   // Required terms acknowledgement collected on the hosted Checkout page.
@@ -56,13 +62,21 @@ module.exports = async function handler(req, res) {
   p.set('custom_fields[0][optional]', 'false');
   p.set('custom_fields[0][dropdown][options][0][label]', 'I agree');
   p.set('custom_fields[0][dropdown][options][0][value]', 'agree');
-  p.set('custom_text[submit][message]', 'byjarrod studio session. Terms: ' + origin + '/session/terms/');
+  p.set('custom_text[submit][message]', 'byjarrod The Produced Campaign. Terms: ' + origin + '/session/terms/');
   p.set('custom_text[after_submit][message]', 'Your $1,250 deposit books your date. The other $1,250 is due before delivery.');
+  p.set('metadata[brand]', 'byjarrod');
+  p.set('metadata[package]', 'produced-campaign');
+  p.set('metadata[source]', 'byjarrod.com/session');
   p.set('metadata[preferred_shoot_date]', date);
-  p.set('metadata[terms_agreed]', 'true');
-  p.set('metadata[offer]', 'byjarrod-studio-session');
+  p.set('metadata[terms_accepted]', 'true');
+  p.set('payment_intent_data[metadata][brand]', 'byjarrod');
+  p.set('payment_intent_data[metadata][package]', 'produced-campaign');
+  p.set('payment_intent_data[metadata][source]', 'byjarrod.com/session');
   p.set('payment_intent_data[metadata][preferred_shoot_date]', date);
-  p.set('payment_intent_data[description]', 'byjarrod studio session deposit');
+  p.set('payment_intent_data[metadata][terms_accepted]', 'true');
+  p.set('payment_intent_data[description]', PRODUCT_NAME);
+  // Card statements show the PSA account prefix, then "* ", then this suffix. Complete descriptor max is 22 characters; Stripe truncates if needed. See docs.stripe.com/get-started/account/statement-descriptors
+  p.set('payment_intent_data[statement_descriptor_suffix]', 'BYJARROD');
 
   try {
     const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
