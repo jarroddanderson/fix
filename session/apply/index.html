@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>byjarrod session questionnaire</title>
+<meta name="robots" content="noindex" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#f8f7f4;--fg:#111110;--muted:#888884;--ink-soft:#4f4f49;--accent:#FF4F00;--accent-deep:#C43C00;--accent-soft:#C5E6A6;--border:#e2e0db;--white:#fff;--serif:"Cormorant Garamond",serif;--sans:"DM Sans",sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--fg);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-deep)}
+.logo{padding:24px 60px;font-family:var(--serif);font-size:22px;font-weight:300}
+.logo em{font-style:italic;color:var(--accent)}
+.narrow{max-width:640px;margin:0 auto;padding:40px 24px 100px}
+h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(36px,5vw,54px);margin-bottom:18px}
+h2{font-size:30px;margin-bottom:12px}
+.eyebrow{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--accent)}
+.lead{color:var(--ink-soft);margin-bottom:32px}
+label.fld,legend{display:block;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+fieldset{border:0}
+.row{margin-bottom:22px}
+input[type=text],input[type=email],input[type=date],select,textarea{width:100%;padding:15px 16px;font-family:var(--sans);font-size:16px;color:var(--fg);background:var(--white);border:1px solid var(--border);border-radius:0;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--fg) 50%),linear-gradient(135deg,var(--fg) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.opts{display:flex;gap:24px;flex-wrap:wrap}
+.opts label{display:flex;gap:10px;align-items:center;font-size:16px;color:var(--ink-soft)}
+.opts input,.agree input{width:20px;height:20px;accent-color:var(--accent-deep);flex:none}
+.agree{display:flex;gap:12px;align-items:flex-start;margin:24px 0 28px;font-size:15px;color:var(--ink-soft)}
+.agree input{margin-top:3px}
+.btn{display:block;width:100%;padding:18px 40px;background:var(--fg);color:var(--white);font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border:none;cursor:pointer;transition:background .22s;text-align:center}
+.btn:hover{background:var(--accent)}
+.btn:disabled{opacity:.5;cursor:wait}
+.note{font-size:14px;color:var(--ink-soft);margin-top:18px;text-align:center}
+.err{color:var(--accent-deep);font-size:14px;margin-top:16px;text-align:center;min-height:1.4em}
+.msg{margin-top:24px;padding:18px 20px;border:2px solid var(--accent-deep);background:var(--white);color:var(--fg);font-weight:500}
+.msg[hidden]{display:none}
+.ph{display:inline-block;padding:2px 8px;border:1px solid var(--accent-deep);color:var(--accent-deep);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;white-space:nowrap}
+.sched{margin-top:40px;padding:24px;border:1px dashed var(--accent-deep)}
+.sched p{color:var(--ink-soft);margin-top:10px}
+.back{margin-top:40px;font-size:15px}
+@media(max-width:760px){.logo{padding:18px 24px}}
+</style>
+</head>
+<body>
+<div class="logo">by<em>jarrod</em></div>
+<main class="narrow">
+<div class="eyebrow">Step 1</div>
+<h1>Is the studio session a match?</h1>
+<p class="lead">A short questionnaire to see if you're a match for the $2,500 studio package.</p>
+<form id="qForm" novalidate>
+  <div class="row"><label class="fld" for="brand">Brand name</label><input type="text" id="brand" name="brand" autocomplete="organization" required /></div>
+  <div class="row"><label class="fld" for="site">Website or Instagram</label><input type="text" id="site" name="site" autocomplete="url" required /></div>
+  <div class="row"><label class="fld" for="cat">Category</label><select id="cat" name="cat" required><option value="">Choose one</option><option>Fashion</option><option>Beauty</option></select></div>
+  <div class="row"><label class="fld" for="use">What are the images for?</label><textarea id="use" name="use" required></textarea></div>
+  <div class="row"><label class="fld" for="time">Timeline</label><input type="text" id="time" name="time" placeholder="For example, within two months" required /></div>
+  <fieldset class="row"><legend>Does the $2,500 budget fit?</legend><div class="opts"><label><input type="radio" name="budget" value="yes" required /> Yes</label><label><input type="radio" name="budget" value="no" /> No</label></div></fieldset>
+  <div class="row"><label class="fld" for="name">Contact name</label><input type="text" id="name" name="name" autocomplete="name" required /></div>
+  <div class="row"><label class="fld" for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required /></div>
+  <button class="btn" type="submit">Submit questionnaire</button>
+  <p class="err" id="err" role="alert" aria-live="polite"></p>
+</form>
+<div class="msg" id="sample" role="status" aria-live="polite" tabindex="-1" hidden>Sample only, not connected yet.</div>
+<section class="sched" aria-label="Schedule a call">
+  <span class="ph">Placeholder, not final</span>
+  <h2 style="margin-top:14px">Step 2: Schedule a call</h2>
+  <p>If you qualify, you will schedule a call here. The call scheduler is not built yet, so there is no calendar on this page.</p>
+</section>
+<p class="back"><a href="/session/">Back to the session page</a></p>
+</main>
+<script>
+(function(){
+  var f=document.getElementById('qForm'),m=document.getElementById('sample'),e=document.getElementById('err');
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    e.textContent='';
+    var r=f.querySelectorAll('[required]');
+    for(var i=0;i<r.length;i++){
+      var ok=r[i].type==='radio'?f.querySelector('input[name=budget]:checked'):r[i].value.trim();
+      if(!ok){e.textContent='Please complete every field.';r[i].focus();return}
+    }
+    if(!f.email.checkValidity()){e.textContent='Please enter a valid email.';f.email.focus();return}
+    m.hidden=false;m.scrollIntoView({block:'center'});m.focus();
+  });
+})();
+</script>
+</body>
+</html>
