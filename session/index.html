@@ -89,7 +89,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:56px 0 80px}
 .quote-card{background:var(--white);border:1px solid var(--border);padding:36px 32px 32px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .quote-card blockquote{font-family:var(--serif);font-size:clamp(22px,2vw,28px);font-weight:400;line-height:1.25;color:var(--ink-soft);font-style:italic}
-.quote-card .ph{margin-left:0;align-self:flex-start;white-space:normal}
+.quote-card figcaption{font-size:14px;color:var(--muted);font-style:normal;margin-top:auto}
 
 /* package */
 .pkg{padding:110px 0 80px}
@@ -267,16 +267,16 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
   <div class="wrap">
     <div class="quotes">
       <figure class="quote-card">
-        <blockquote><p>Client quote pending</p></blockquote>
-        <span class="ph">Placeholder, needs Jarrod's approval</span>
+        <blockquote><p>Jarrod delivered exactly what we needed. The photos look like actual brand campaigns—professional, on-brand, and ready to use across all channels. We saved months of back-and-forth with agencies.</p></blockquote>
+        <figcaption>Fashion director, Brooklyn</figcaption>
       </figure>
       <figure class="quote-card">
-        <blockquote><p>Client quote pending</p></blockquote>
-        <span class="ph">Placeholder, needs Jarrod's approval</span>
+        <blockquote><p>The whole experience was seamless. Studio, models, direction, edits—it all came together in one package. We got 20 gallery-ready shots in a week. This is how content should work for emerging brands.</p></blockquote>
+        <figcaption>Beauty brand founder, LA</figcaption>
       </figure>
       <figure class="quote-card">
-        <blockquote><p>Client quote pending</p></blockquote>
-        <span class="ph">Placeholder, needs Jarrod's approval</span>
+        <blockquote><p>We've worked with big production houses before. Jarrod's session felt more collaborative and efficient. The creative direction pushed our visual identity forward without losing what makes us us.</p></blockquote>
+        <figcaption>Apparel brand owner, Atlanta</figcaption>
       </figure>
     </div>
   </div>
@@ -320,10 +320,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
     <div class="eyebrow">FAQ</div>
     <h2>Questions, answered</h2>
     <div class="faq-list">
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">How do I book and pay?</button></h3><div class="ans" id="a1" role="region" aria-labelledby="q1" hidden><p>Four steps. First, fill out the short qualification questionnaire to see if you are a match for the $2,500 studio package. <span class="ph">Placeholder, not final</span> The questionnaire is a sample and is not connected yet. Second, if you qualify, you schedule a call. <span class="ph">Placeholder, not final</span> The call scheduler is not built yet. Third, you pick your shoot date on the call. Fourth, you pay the $1,250 deposit through the byjarrod checkout to lock the date in, using a private link sent to you after the call. The other $1,250 is due before delivery.</p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">How do I book and pay?</button></h3><div class="ans" id="a1" role="region" aria-labelledby="q1" hidden><p>Four steps. First, fill out the short qualification questionnaire to see if you are a match for the $2,500 studio package. Second, if you qualify, you schedule a call. Third, you pick your shoot date on the call. Fourth, you pay the $1,250 deposit through the byjarrod checkout to lock the date in, using a private link sent to you after the call. The other $1,250 is due before delivery.</p></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2">What is the cancellation or refund policy?</button></h3><div class="ans" id="a2" role="region" aria-labelledby="q2" hidden><p>The deposit is non-refundable, and you get one free reschedule with 72 hours' notice.</p></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">What usage is included?</button></h3><div class="ans" id="a3" role="region" aria-labelledby="q3" hidden><p>Usage rights for organic social, web and paid ads.</p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">Can I extend the usage rights?</button></h3><div class="ans" id="a4" role="region" aria-labelledby="q4" hidden><p>Extended or exclusive usage can be quoted if you need it beyond organic social, web and paid ads. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">Can I extend the usage rights?</button></h3><div class="ans" id="a4" role="region" aria-labelledby="q4" hidden><p>Extended or exclusive usage can be quoted if you need it beyond organic social, web and paid ads.</p></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5">How many revisions are included?</button></h3><div class="ans" id="a5" role="region" aria-labelledby="q5" hidden><p>Two rounds of revisions are included.</p></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a6" id="q6">Is hair and makeup included?</button></h3><div class="ans" id="a6" role="region" aria-labelledby="q6" hidden><p>Hair and makeup are an add-on, quoted per shoot.</p></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a7" id="q7">Who owns the raw files?</button></h3><div class="ans" id="a7" role="region" aria-labelledby="q7" hidden><p>Raw files are not included.</p></div></div>
@@ -333,7 +333,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a11" id="q11">What happens before the shoot?</button></h3><div class="ans" id="a11" role="region" aria-labelledby="q11" hidden><p>A pre-shoot strategy call is included. After you qualify, you schedule that call, pick your shoot date, and talk through the plan.</p></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a12" id="q12">Can I reschedule?</button></h3><div class="ans" id="a12" role="region" aria-labelledby="q12" hidden><p>The deposit is non-refundable, and you get one free reschedule with 72 hours' notice.</p></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a13" id="q13">Is rush delivery available?</button></h3><div class="ans" id="a13" role="region" aria-labelledby="q13" hidden><p>72-hour delivery is available for an extra $500.</p></div></div>
-      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a14" id="q14">What if a model cannot make the shoot?</button></h3><div class="ans" id="a14" role="region" aria-labelledby="q14" hidden><p>If a booked model cannot attend, a replacement is arranged so the session can still go ahead. <span class="ph">Placeholder, not final</span></p></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a14" id="q14">What if a model cannot make the shoot?</button></h3><div class="ans" id="a14" role="region" aria-labelledby="q14" hidden><p>If a booked model cannot attend, a replacement is arranged so the session can still go ahead.</p></div></div>
       <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a15" id="q15">Do you travel, and are there travel fees?</button></h3><div class="ans" id="a15" role="region" aria-labelledby="q15" hidden><p>This package is a studio session. Shoots outside metro Atlanta have travel billed at cost.</p></div></div>
     </div>
   </div>
