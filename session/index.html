@@ -34,9 +34,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 .slides.ready img:first-child{opacity:0}
 .slides.ready img:first-child.on{opacity:1}
 .s1{--pos-d:60% 12%;--pos-m:62% 8%}
-.s2{--pos-d:50% 36%;--pos-m:30% 38%}
-.s3{--pos-d:50% 6%;--pos-m:50% 8%}
-.s4{--pos-d:50% 70%;--pos-m:62% 50%}
+.s2{--pos-d:50% 18%;--pos-m:40% 20%}
+.s3{--pos-d:50% 36%;--pos-m:30% 38%}
+.s4{--pos-d:50% 6%;--pos-m:50% 8%}
+.s5{--pos-d:50% 70%;--pos-m:62% 50%}
 @media(prefers-reduced-motion:reduce){.slides img{transition:none}.slides img:not(:first-child){display:none}}
 .hero::after{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,8,.82) 0%,rgba(10,8,8,.5) 34%,rgba(10,8,8,.08) 62%,rgba(10,8,8,.25) 100%),linear-gradient(to right,rgba(10,8,8,.45),rgba(10,8,8,0) 60%)}
 .mark{position:absolute;z-index:2;top:28px;left:60px;font-family:var(--serif);font-size:24px;font-weight:300;color:var(--white)}
@@ -79,6 +80,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 .shot-b,.shot-c{min-height:0}
 .shot-b img{object-position:50% 30%}
 .shot-c img{object-position:28% 40%}
+.strip-flex{display:flex;gap:12px;align-items:stretch;margin-top:12px}
+.strip-flex .shot{flex:1;overflow:hidden;background:var(--border);aspect-ratio:1.5}
+.strip-flex .shot:nth-child(1){aspect-ratio:1.25;flex-grow:1.25}
+.strip-flex .shot:nth-child(2){aspect-ratio:1.5;flex-grow:1.5}
+.strip-flex .shot:nth-child(3){aspect-ratio:1.778;flex-grow:1.778}
+.strip-flex .shot img{width:100%;height:100%;object-fit:cover;display:block}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:56px 0 80px}
 .quote-card{background:var(--white);border:1px solid var(--border);padding:36px 32px 32px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .quote-card blockquote{font-family:var(--serif);font-size:clamp(22px,2vw,28px);font-weight:400;line-height:1.25;color:var(--ink-soft);font-style:italic}
@@ -166,6 +173,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
  .strip{grid-template-columns:1fr;gap:8px}
  .strip-stack{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:8px}
  .shot-b,.shot-c{aspect-ratio:4/5}
+ .strip-flex{flex-direction:column;gap:8px;margin-top:8px}
+ .strip-flex .shot{flex-grow:0;aspect-ratio:auto}
  .quotes{grid-template-columns:1fr;gap:12px;padding:28px 0 56px}
  .quote-card{min-height:0;padding:28px 24px}
  .faq{padding:20px 0 64px}
@@ -180,9 +189,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 <section class="hero">
   <div class="slides" id="slides">
     <img class="s1 on" src="/images/img007_e8c666364c.jpg" alt="Model with a short dark bob in a fur trimmed corset top, photographed against a seamless grey studio backdrop" fetchpriority="high" />
-    <img class="s2" src="/images/img037_0e7fa5264d.jpg" alt="Model in a ruched burgundy dress with tulle, seated on a seamless studio floor" loading="lazy" />
-    <img class="s3" src="/images/img035_22efeb384c.jpg" alt="Model in a black strapless dress posed against a dark studio backdrop" loading="lazy" />
-    <img class="s4" src="/images/img043_4773cf6a41.jpg" alt="Model in a green knit sweater seated against a deep red studio backdrop" loading="lazy" />
+    <img class="s2" src="/images/img006_d775a38bc4.jpg" alt="Man in a yellow sweater and plaid trousers, posed indoors" loading="lazy" />
+    <img class="s3" src="/images/img037_0e7fa5264d.jpg" alt="Model in a ruched burgundy dress with tulle, seated on a seamless studio floor" loading="lazy" />
+    <img class="s4" src="/images/img035_22efeb384c.jpg" alt="Model in a black strapless dress posed against a dark studio backdrop" loading="lazy" />
+    <img class="s5" src="/images/img043_4773cf6a41.jpg" alt="Model in a green knit sweater seated against a deep red studio backdrop" loading="lazy" />
   </div>
   <div class="mark">by<em>jarrod</em></div>
   <div class="hero-inner">
@@ -241,6 +251,17 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
           <img src="/images/img008_72c05eb91f.jpg" alt="Beauty portrait of a model in a studio" loading="lazy" />
         </figure>
       </div>
+    </div>
+    <div class="strip-flex">
+      <figure class="shot">
+        <img src="/images/img001_c0c551a436.jpg" alt="Model seated on a subway car, seen through the train window, holding a newspaper" loading="lazy" />
+      </figure>
+      <figure class="shot">
+        <img src="/images/img006_d775a38bc4.jpg" alt="Man in a yellow sweater and plaid trousers seated on a yellow couch in a vintage shop" loading="lazy" />
+      </figure>
+      <figure class="shot">
+        <img src="/images/brighter-days.gif" alt="Two models in green sunglasses and denim jackets dancing in a dim, warm set (animated)" width="384" height="216" loading="lazy" />
+      </figure>
     </div>
   </div>
   <div class="wrap">
@@ -364,10 +385,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
   var box=document.getElementById('slides');if(!box)return;
   var fr=box.querySelectorAll('img');
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||fr.length<2)return;
-  var cur=0,m=location.search.match(/[?&]frame=(\d)/);
+  var cur=0,m=location.search.match(/[?&]frame=(\d+)/);
   function go(n){fr[cur].classList.remove('on');cur=n;fr[cur].classList.add('on')}
   box.classList.add('ready');
-  if(m){go(Math.min(3,+m[1]));return}
+  if(m){go(Math.min(fr.length-1,+m[1]));return}
   setInterval(function(){go((cur+1)%fr.length)},5000);
 })();
 (function(){
